@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎨 UI 용어 공부 노트</title>
+<meta name="description" content="화면에 자주 나오는 UI 요소들의 이름과 쓰임새를 직접 만져보며 배우는 노트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDFAF5;
+  --paper:#FFFFFF;
+  --lilac:#C9B6F0;
+  --lilac-2:#E4D9F7;
+  --lilac-3:#F4EEFB;
+  --peach:#F5C6B0;
+  --peach-2:#FADFD2;
+  --peach-3:#FCF0EA;
+  --sage:#B8D4B8;
+  --sage-2:#D9E8D9;
+  --sage-3:#F2F7F0;
+  --ink:#3F3A4A;
+  --sub:#8B869A;
+  --line:#EDE6F0;
+  --accent-rgb:180,150,220;
+  --shadow:0 4px 14px rgba(var(--accent-rgb),.15);
+  --shadow-lg:0 8px 28px rgba(var(--accent-rgb),.2);
+  --r:14px;
+  --r-lg:22px;
+  --r-xl:28px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:linear-gradient(180deg,var(--cream) 0%,var(--lilac-3) 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.7;
+}
+.app{max-width:820px;margin:0 auto;padding:40px 24px 100px}
+
+/* ───── 헤더 ───── */
+.page-header{text-align:center;margin-bottom:36px}
+.page-header h1{
+  font-family:'Gowun Batang',serif;font-weight:700;
+  font-size:32px;margin:0 0 12px;letter-spacing:-.3px;
+}
+.page-header .lead{
+  color:var(--sub);font-size:14.5px;margin:0 auto;max-width:560px;
+  line-height:1.85;
+}
+.page-header .lead b{color:var(--ink)}
+
+/* ───── 목차 ───── */
+.toc{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:20px 24px;
+  margin-bottom:40px;
+  box-shadow:var(--shadow);
+}
+.toc h3{
+  font-family:'Gowun Batang',serif;
+  font-size:15px;margin:0 0 12px;color:var(--ink);
+  font-weight:700;
+}
+.toc ul{list-style:none;padding:0;margin:0;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+.toc a{
+  color:var(--ink);text-decoration:none;font-size:13.5px;
+  padding:5px 10px;border-radius:8px;display:block;
+  transition:.15s;
+}
+.toc a:hover{background:var(--lilac-3);color:var(--lilac)}
+@media(max-width:560px){.toc ul{grid-template-columns:1fr}}
+
+/* ───── 카테고리 ───── */
+.category{margin-bottom:44px}
+.category-head{
+  font-family:'Gowun Batang',serif;font-weight:700;
+  font-size:24px;margin:0 0 6px;letter-spacing:-.2px;
+}
+.category-desc{
+  color:var(--sub);font-size:13.5px;margin:0 0 20px;
+  line-height:1.75;
+}
+
+/* ───── 용어 카드 ───── */
+.term{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:22px 26px;
+  margin-bottom:16px;box-shadow:var(--shadow);
+  scroll-margin-top:20px;
+}
+.term-title{
+  font-family:'Gowun Batang',serif;font-weight:700;
+  font-size:19px;margin:0 0 2px;color:var(--ink);
+}
+.term-title .alias{
+  font-family:'Noto Sans KR',sans-serif;font-weight:500;
+  font-size:13px;color:var(--sub);margin-left:6px;
+}
+.term-row{margin-top:10px;font-size:13.5px;line-height:1.8}
+.term-row .lbl{
+  display:inline-block;font-weight:700;font-size:11.5px;
+  color:var(--lilac);letter-spacing:.5px;margin-right:6px;
+  vertical-align:1px;
+}
+.term-row.quote .lbl{color:var(--peach)}
+.term-row.quote{color:var(--sub);font-style:italic}
+
+/* ───── 살아있는 예시 박스 ───── */
+.demo{
+  background:linear-gradient(135deg,var(--lilac-3) 0%,var(--peach-3) 100%);
+  border-radius:var(--r);padding:22px 20px 20px;
+  margin-top:14px;
+  border:1px dashed var(--lilac-2);
+  position:relative;
+}
+.demo-label{
+  position:absolute;top:-10px;left:16px;
+  background:#fff;padding:2px 11px;border-radius:99px;
+  font-size:10.5px;color:var(--lilac);
+  font-weight:700;letter-spacing:.4px;
+  border:1px solid var(--lilac-2);
+}
+
+/* ───── 공통 폼 요소 ───── */
+.demo input[type="text"], .demo textarea{
+  border:1.5px solid var(--line);border-radius:10px;
+  background:#fff;padding:9px 12px;
+  font-family:inherit;font-size:13.5px;
+  color:var(--ink);outline:none;
+  transition:.15s;width:100%;max-width:300px;
+}
+.demo input[type="text"]:focus, .demo textarea:focus{border-color:var(--lilac)}
+.demo textarea{min-height:70px;resize:vertical;max-width:360px}
+
+.demo .btn{
+  background:var(--lilac);color:#fff;border:none;
+  padding:9px 20px;border-radius:99px;
+  font-size:13px;font-weight:600;font-family:inherit;
+  cursor:pointer;transition:.15s;
+  box-shadow:0 3px 10px rgba(var(--accent-rgb),.25);
+}
+.demo .btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(var(--accent-rgb),.35)}
+.demo .btn-ghost{
+  background:#fff;color:var(--ink);border:1.5px solid var(--line);
+  padding:9px 18px;border-radius:99px;
+  font-size:13px;font-family:inherit;cursor:pointer;transition:.15s;
+}
+.demo .btn-ghost:hover{border-color:var(--lilac);color:var(--lilac)}
+
+.demo-note{
+  font-size:12px;color:var(--sub);margin-top:10px;line-height:1.7;
+}
+
+/* Checkbox / Radio */
+.demo label.check{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-right:14px;cursor:pointer;font-size:13.5px;
+}
+.demo label.check input{
+  width:16px;height:16px;accent-color:var(--lilac);cursor:pointer;
+}
+
+/* Dropdown (select) */
+.demo select{
+  border:1.5px solid var(--line);border-radius:10px;
+  background:#fff;padding:9px 34px 9px 12px;
+  font-family:inherit;font-size:13.5px;color:var(--ink);
+  cursor:pointer;outline:none;
+  appearance:none;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238B869A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+}
+.demo select:focus{border-color:var(--lilac)}
+
+/* Slider */
+.demo input[type="range"]{
+  width:100%;max-width:300px;
+  accent-color:var(--lilac);cursor:pointer;
+}
+.slider-val{
+  display:inline-block;margin-left:10px;
+  background:var(--lilac);color:#fff;
+  padding:2px 12px;border-radius:99px;font-size:12.5px;
+  font-weight:500;min-width:40px;text-align:center;
+}
+
+/* Toggle switch */
+.switch{position:relative;display:inline-block;width:46px;height:26px;vertical-align:middle}
+.switch input{opacity:0;width:0;height:0}
+.switch .slider-bg{
+  position:absolute;cursor:pointer;inset:0;
+  background:var(--line);border-radius:99px;transition:.2s;
+}
+.switch .slider-bg:before{
+  content:"";position:absolute;
+  height:20px;width:20px;left:3px;bottom:3px;
+  background:#fff;border-radius:50%;transition:.2s;
+  box-shadow:0 2px 4px rgba(0,0,0,.15);
+}
+.switch input:checked + .slider-bg{background:var(--lilac)}
+.switch input:checked + .slider-bg:before{transform:translateX(20px)}
+.switch-label{margin-left:10px;font-size:13.5px;vertical-align:middle}
+
+/* Color picker */
+.demo input[type="color"]{
+  width:48px;height:40px;border:1.5px solid var(--line);
+  border-radius:10px;cursor:pointer;background:#fff;padding:3px;
+}
+
+/* Chip */
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#fff;border:1.5px solid var(--line);
+  color:var(--ink);padding:5px 13px;border-radius:99px;
+  font-size:13px;font-family:inherit;cursor:pointer;
+  transition:.15s;margin:3px 4px 3px 0;
+}
+.chip:hover{border-color:var(--lilac-2);background:var(--lilac-3)}
+.chip.selected{background:var(--lilac);color:#fff;border-color:var(--lilac);font-weight:500}
+
+/* Icon button */
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;border:1.5px solid var(--line);
+  cursor:pointer;font-size:16px;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:.15s;color:var(--sub);
+  margin-right:6px;
+}
+.icon-btn:hover{border-color:var(--lilac);color:var(--lilac);transform:scale(1.05)}
+.icon-btn.liked{color:#E56B6B;border-color:#F0D4D4;background:#FDF5F5}
+
+/* FAB */
+.fab-demo{
+  position:relative;height:140px;
+  background:var(--sage-3);border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);
+}
+.fab-demo .mock-content{
+  padding:14px 16px;color:var(--sub);font-size:12px;
+  line-height:1.8;
+}
+.fab{
+  position:absolute;bottom:14px;right:14px;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--peach);color:#fff;border:none;
+  font-size:22px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(245,150,120,.45);
+  transition:.15s;display:flex;align-items:center;justify-content:center;
+}
+.fab:hover{transform:scale(1.08) rotate(90deg)}
+
+/* Link */
+.demo a.demo-link{
+  color:var(--lilac);text-decoration:underline;
+  text-decoration-color:var(--lilac-2);text-underline-offset:3px;
+  font-weight:500;
+}
+.demo a.demo-link:hover{color:#9E80C8}
+
+/* Label */
+.demo-field-label{
+  display:block;font-size:13px;font-weight:600;
+  color:var(--ink);margin-bottom:4px;
+}
+
+/* Badge */
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:20px;height:20px;padding:0 7px;
+  background:#E56B6B;color:#fff;border-radius:99px;
+  font-size:11px;font-weight:700;
+  margin-left:-8px;vertical-align:top;
+  box-shadow:0 2px 6px rgba(229,107,107,.35);
+}
+.badge-holder{position:relative;display:inline-block}
+
+/* Tooltip */
+.tip-wrap{position:relative;display:inline-block}
+.tip-wrap .tip-trigger{
+  background:var(--lilac-3);border:1.5px dashed var(--lilac-2);
+  padding:8px 16px;border-radius:99px;
+  font-size:13px;cursor:help;color:var(--ink);
+}
+.tip-wrap .tip{
+  position:absolute;bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%) translateY(4px);
+  background:var(--ink);color:#fff;
+  padding:6px 12px;border-radius:8px;
+  font-size:12px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:.2s;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+.tip-wrap .tip:after{
+  content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:5px solid transparent;border-top-color:var(--ink);
+}
+.tip-wrap:hover .tip{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Toast */
+.toast-demo{
+  position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;
+  font-size:13px;box-shadow:var(--shadow-lg);
+  opacity:0;transition:.3s;pointer-events:none;z-index:999;
+}
+.toast-demo.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Card */
+.mini-card{
+  background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:16px 18px;
+  max-width:280px;transition:.2s;
+}
+.mini-card:hover{border-color:var(--lilac-2);box-shadow:var(--shadow)}
+.mini-card h4{
+  font-family:'Gowun Batang',serif;
+  font-size:15px;margin:0 0 6px;
+}
+.mini-card p{font-size:12.5px;color:var(--sub);margin:0;line-height:1.7}
+
+/* Alert */
+.alert{
+  background:#FFF6DF;border:1px solid #F0DC8C;
+  border-left:4px solid #D9B74A;
+  border-radius:10px;padding:12px 16px;
+  font-size:13px;color:#7A5E1A;line-height:1.7;
+}
+.alert-info{
+  background:#E8F0FB;border-color:#BCD4F0;border-left-color:#6E95D6;
+  color:#3A4D6F;
+}
+.alert b{font-weight:700}
+
+/* Accordion */
+.acc-item{
+  background:#fff;border:1px solid var(--line);
+  border-radius:12px;margin-bottom:8px;overflow:hidden;
+}
+.acc-head{
+  background:transparent;border:none;width:100%;text-align:left;
+  padding:12px 16px;font-family:inherit;font-size:13.5px;
+  color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;gap:10px;font-weight:500;
+}
+.acc-arrow{
+  font-size:10px;color:var(--sub);transition:.2s;display:inline-block;
+}
+.acc-item.open .acc-arrow{transform:rotate(90deg)}
+.acc-body{
+  max-height:0;overflow:hidden;transition:.25s;
+  padding:0 16px;color:var(--sub);font-size:13px;
+}
+.acc-item.open .acc-body{max-height:160px;padding:0 16px 14px}
+
+/* Tab */
+.tab-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tab-list{display:flex;border-bottom:1px solid var(--line);background:var(--cream)}
+.tab{
+  flex:1;padding:10px 14px;font-size:13px;
+  background:transparent;border:none;font-family:inherit;
+  cursor:pointer;color:var(--sub);font-weight:500;
+  border-bottom:2px solid transparent;transition:.15s;
+}
+.tab.active{color:var(--lilac);border-bottom-color:var(--lilac);background:#fff}
+.tab-panel{padding:16px;font-size:13px;color:var(--sub);line-height:1.8;display:none}
+.tab-panel.active{display:block}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(63,58,74,.5);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:.2s;z-index:900;
+  backdrop-filter:blur(3px);
+}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;padding:26px 28px;
+  max-width:340px;width:90%;
+  box-shadow:var(--shadow-lg);
+  transform:scale(.95);transition:.2s;
+}
+.modal-backdrop.show .modal{transform:scale(1)}
+.modal h3{
+  font-family:'Gowun Batang',serif;margin:0 0 8px;font-size:17px;
+}
+.modal p{font-size:13.5px;color:var(--sub);margin:0 0 16px;line-height:1.75}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+
+/* Drawer */
+.drawer-demo{
+  position:relative;height:220px;
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;
+}
+.drawer-demo .mock{padding:16px;color:var(--sub);font-size:12.5px;line-height:1.8}
+.drawer{
+  position:absolute;top:0;right:0;bottom:0;width:65%;
+  background:#fff;box-shadow:-6px 0 20px rgba(0,0,0,.1);
+  transform:translateX(100%);transition:.25s;
+  padding:16px 18px;
+}
+.drawer.open{transform:translateX(0)}
+.drawer h4{font-family:'Gowun Batang',serif;margin:0 0 10px;font-size:14px}
+.drawer p{font-size:12.5px;color:var(--sub);margin:0;line-height:1.8}
+.drawer-close{
+  float:right;background:none;border:none;cursor:pointer;
+  font-size:16px;color:var(--sub);padding:0;margin-left:8px;
+}
+
+/* Popover */
+.pop-wrap{position:relative;display:inline-block}
+.popover{
+  position:absolute;top:calc(100% + 10px);left:0;
+  background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px;
+  box-shadow:var(--shadow-lg);
+  min-width:220px;z-index:10;
+  opacity:0;pointer-events:none;transform:translateY(-4px);transition:.2s;
+}
+.popover.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.popover h5{margin:0 0 4px;font-family:'Gowun Batang',serif;font-size:13.5px}
+.popover p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.7}
+
+/* Progress bar */
+.progress{
+  background:var(--line);border-radius:99px;overflow:hidden;
+  height:10px;max-width:300px;
+}
+.progress-bar{
+  background:linear-gradient(90deg,var(--lilac),var(--peach));
+  height:100%;width:0;transition:width .3s;
+  border-radius:99px;
+}
+.progress-label{
+  font-size:12px;color:var(--sub);margin-top:6px;
+}
+
+/* Spinner */
+.spinner{
+  width:28px;height:28px;border-radius:50%;
+  border:3px solid var(--lilac-2);
+  border-top-color:var(--lilac);
+  animation:spin .7s linear infinite;
+  display:inline-block;vertical-align:middle;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Skeleton */
+.skeleton-line{
+  height:12px;border-radius:6px;
+  background:linear-gradient(90deg,var(--line) 25%,#F5F1F8 50%,var(--line) 75%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+  margin-bottom:8px;max-width:340px;
+}
+.skeleton-line.short{max-width:200px}
+@keyframes shimmer{
+  0%{background-position:200% 0}
+  100%{background-position:-200% 0}
+}
+
+/* Timeline */
+.timeline{
+  display:flex;gap:3px;max-width:360px;
+  padding:10px;background:#fff;border:1px solid var(--line);border-radius:10px;
+}
+.timeline .cell{
+  flex:1;height:14px;border-radius:3px;background:var(--cream);border:1px solid var(--line);
+  transition:.2s;
+}
+.timeline .cell.on{border-color:transparent;box-shadow:0 0 6px currentColor}
+
+/* Layout diagram */
+.layout-demo{
+  display:grid;grid-template-columns:80px 1fr;grid-template-rows:auto 1fr auto;
+  gap:4px;height:200px;font-size:10.5px;
+}
+.layout-part{
+  border-radius:6px;padding:6px 8px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:600;letter-spacing:.3px;
+}
+.lp-header{grid-column:1/3;background:var(--lilac);color:#fff}
+.lp-sidebar{background:var(--sage);color:#fff}
+.lp-main{background:#fff;border:1px dashed var(--line);color:var(--sub)}
+.lp-footer{grid-column:1/3;background:var(--peach);color:#fff}
+
+/* ───── 섹션 2: Claude 작업법 전용 ───── */
+.big-divider{
+  text-align:center;margin:56px 0 36px;position:relative;
+}
+.big-divider:before{
+  content:"";position:absolute;top:50%;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--lilac-2),transparent);
+}
+.big-divider span{
+  position:relative;background:var(--cream);
+  padding:10px 22px;border-radius:99px;
+  font-family:'Gowun Batang',serif;font-weight:700;
+  font-size:15px;color:var(--ink);
+  border:1.5px solid var(--lilac-2);
+  box-shadow:var(--shadow);
+}
+
+/* TOC 서브그룹 */
+.toc-group{margin-bottom:16px}
+.toc-group:last-child{margin-bottom:0}
+.toc-group-label{
+  font-family:'Gowun Batang',serif;font-size:12.5px;
+  color:var(--peach);margin:0 0 6px;
+  font-weight:700;letter-spacing:.4px;padding-left:2px;
+}
+
+/* Before/After 대비 박스 */
+.example-pair{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
+}
+.example-box{
+  border-radius:10px;padding:12px 14px;
+  font-size:13px;line-height:1.7;
+}
+.example-bad{background:#FDF5F5;border:1px solid #F0D4D4;color:#7A4A4A}
+.example-good{background:var(--sage-3);border:1px solid #C8DDC8;color:#4A6B4A}
+.example-box .mark{
+  display:block;font-weight:700;font-size:11px;letter-spacing:.4px;
+  margin-bottom:4px;
+}
+.example-bad .mark{color:#C66}
+.example-good .mark{color:#5A8A5A}
+@media(max-width:560px){.example-pair{grid-template-columns:1fr}}
+
+/* 키보드 키 */
+kbd{
+  background:#fff;border:1px solid var(--line);border-bottom-width:2px;
+  padding:2px 8px;border-radius:6px;font-size:12px;
+  font-family:'Consolas','Menlo',monospace;color:var(--ink);
+  box-shadow:0 1px 0 var(--line);
+}
+/* 인라인 코드 */
+code{
+  background:var(--lilac-3);color:var(--ink);
+  padding:1.5px 7px;border-radius:5px;font-size:12.5px;
+  font-family:'Consolas','Menlo',monospace;
+}
+
+/* 체크리스트 */
+.checklist{list-style:none;padding:0;margin:8px 0 0}
+.checklist li{
+  padding:8px 0 8px 28px;position:relative;
+  font-size:13.5px;line-height:1.75;
+  border-bottom:1px dashed var(--line);
+}
+.checklist li:last-child{border-bottom:none}
+.checklist li:before{
+  content:"✿";position:absolute;left:6px;top:9px;
+  color:var(--lilac);font-size:13px;
+}
+
+/* 3줄 템플릿 박스 */
+.template-box{
+  background:#fff;border:1.5px solid var(--lilac-2);border-radius:12px;
+  padding:14px 18px;margin-top:10px;
+  font-size:13.5px;line-height:2.1;
+}
+.template-box .num{
+  display:inline-block;width:22px;height:22px;line-height:22px;
+  text-align:center;border-radius:50%;
+  background:var(--lilac);color:#fff;
+  font-size:11px;font-weight:700;
+  margin-right:8px;vertical-align:2px;
+}
+.template-box .key{color:var(--lilac);font-weight:700;margin-right:6px}
+
+/* 인용 말풍선 */
+.quote-bubble{
+  background:var(--lilac-3);border-radius:14px;
+  padding:14px 18px;margin-top:10px;
+  font-size:13.5px;color:var(--ink);line-height:1.85;
+  position:relative;
+}
+.quote-bubble:before{
+  content:"";position:absolute;top:-6px;left:22px;
+  width:12px;height:12px;background:var(--lilac-3);
+  transform:rotate(45deg);
+}
+
+/* 마무리 */
+.outro{
+  text-align:center;margin-top:48px;padding:28px 24px;
+  background:linear-gradient(135deg,var(--peach-3) 0%,var(--lilac-3) 100%);
+  border-radius:var(--r-xl);border:1px dashed var(--lilac-2);
+}
+.outro h3{font-family:'Gowun Batang',serif;margin:0 0 8px;font-size:18px}
+.outro p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.8}
+
+@media(max-width:560px){
+  .app{padding:28px 18px 80px}
+  .page-header h1{font-size:26px}
+  .term{padding:20px 20px}
+  .category-head{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- 헤더 -->
+  <header class="page-header">
+    <h1>🎨 UI 용어 공부 노트</h1>
+    <p class="lead">
+      화면에 자주 나오는 요소들의 <b>이름</b>을 모아봤어.<br>
+      각 카드 안에 <b>실제로 만져볼 수 있는 예시</b>가 있어서,<br>
+      눌러보고, 체크해보고, 펼쳐보면서 익혀봐 ✿
+    </p>
+  </header>
+
+  <!-- 목차 -->
+  <nav class="toc">
+    <h3>🔖 목차</h3>
+    <div class="toc-group">
+      <div class="toc-group-label">PART 1 · 화면에 나오는 요소들</div>
+      <ul>
+        <li><a href="#c1">1. ✍️ 입력하는 것들</a></li>
+        <li><a href="#c2">2. 👆 클릭·선택하는 것들</a></li>
+        <li><a href="#c3">3. 📢 알리고 보여주는 것들</a></li>
+        <li><a href="#c4">4. 📦 담고 접는 것들</a></li>
+        <li><a href="#c5">5. ⏳ 시간·과정을 보여주는 것</a></li>
+        <li><a href="#c6">6. 🏛️ 레이아웃 뼈대</a></li>
+      </ul>
+    </div>
+    <div class="toc-group">
+      <div class="toc-group-label">PART 2 · Claude한테 말 잘 거는 법</div>
+      <ul>
+        <li><a href="#c7">7. 🗣️ 요청 잘 전달하기</a></li>
+        <li><a href="#c8">8. ⚡ Claude Code 편한 기능</a></li>
+        <li><a href="#c9">9. 🎨 디자인 얘기할 때</a></li>
+        <li><a href="#c10">10. 🩹 문제 생겼을 때</a></li>
+        <li><a href="#c11">11. 🛠️ 큰 작업 시킬 때</a></li>
+        <li><a href="#c12">12. ✨ 기억하면 좋은 것</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══════════════ 1. 입력 ══════════════ -->
+  <section class="category" id="c1">
+    <h2 class="category-head">✍️ 입력하는 것들</h2>
+    <p class="category-desc">학생이 뭔가 적거나, 고르거나, 끌어서 조절할 때 쓰는 요소들이야. 제일 많이 쓰는 기본이니까 여기부터 친해지자!</p>
+
+    <!-- Text input -->
+    <article class="term">
+      <h3 class="term-title">Text input <span class="alias">(텍스트 입력칸)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>한 줄짜리 글씨 적는 네모칸이야. 이름·검색어처럼 짧은 답을 받을 때 써.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>로그인 아이디, 검색창, 짧은 답 받을 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"위에 텍스트 인풋 하나 넣어서 이름 받자"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <input type="text" placeholder="여기에 글자를 쳐봐">
+      </div>
+    </article>
+
+    <!-- Textarea -->
+    <article class="term">
+      <h3 class="term-title">Textarea <span class="alias">(여러 줄 입력칸)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>여러 줄 긴 글을 쓸 수 있는 입력칸. 끌어서 크기도 조절 돼.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>감상평, 일기, 자기소개처럼 문단짜리 글 받을 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"감상평은 텍스트에어리어로 받자"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <textarea placeholder="여러 줄을 써봐. 엔터도 쳐보고~"></textarea>
+      </div>
+    </article>
+
+    <!-- Checkbox -->
+    <article class="term">
+      <h3 class="term-title">Checkbox <span class="alias">(체크박스)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>네모 칸을 체크하는 거야. <b>여러 개 동시에</b> 고를 수 있어.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>좋아하는 거 여러 개, 제출 전 '동의' 받을 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"관심사를 체크박스로 여러 개 고르게 해줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <label class="check"><input type="checkbox"> 드로잉</label>
+        <label class="check"><input type="checkbox" checked> 회화</label>
+        <label class="check"><input type="checkbox"> 판화</label>
+        <label class="check"><input type="checkbox"> 조소</label>
+      </div>
+    </article>
+
+    <!-- Radio -->
+    <article class="term">
+      <h3 class="term-title">Radio button <span class="alias">(라디오 버튼)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>동그란 칸을 고르는 거. 체크박스랑 비슷해 보이지만 <b>여럿 중 딱 하나만</b> 고를 수 있어.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>성별 하나, 난이도 하나, 결제 방법 하나 — 답이 하나뿐일 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"학년 선택은 라디오 버튼으로 하자"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <label class="check"><input type="radio" name="gr"> 1학년</label>
+        <label class="check"><input type="radio" name="gr" checked> 2학년</label>
+        <label class="check"><input type="radio" name="gr"> 3학년</label>
+      </div>
+    </article>
+
+    <!-- Dropdown -->
+    <article class="term">
+      <h3 class="term-title">Dropdown / Select <span class="alias">(드롭다운, 셀렉트)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>눌렀을 때 목록이 쫙 펼쳐져서 하나 고르는 거야. 선택지가 많을 때 <b>공간을 아끼는 방법</b>!</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>도시 선택, 카테고리 고르기 — 선택지 5개 이상 될 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"반 고르는 건 드롭다운으로"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <select>
+          <option>반을 골라주세요</option>
+          <option>1반</option>
+          <option>2반</option>
+          <option selected>202반 (우리반!)</option>
+          <option>3반</option>
+        </select>
+      </div>
+    </article>
+
+    <!-- Slider -->
+    <article class="term">
+      <h3 class="term-title">Slider <span class="alias">(슬라이더, 레인지)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>동그란 손잡이를 좌우로 끌어서 값을 정하는 거. 숫자를 직접 안 쳐도 돼서 <b>감각적으로</b> 조절 가능.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>볼륨, 밝기, 만족도(1~10)처럼 연속된 값.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"밝기는 슬라이더로"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <input type="range" id="demoSlider" min="0" max="100" value="40">
+        <span class="slider-val" id="sliderVal">40</span>
+      </div>
+    </article>
+
+    <!-- Toggle -->
+    <article class="term">
+      <h3 class="term-title">Toggle / Switch <span class="alias">(토글, 스위치)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>전등 스위치처럼 <b>켜기·끄기</b> 딱 두 상태만 있는 거야. 누르면 스르륵 반대편으로 가.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>알림 받기 on/off, 다크모드 on/off.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"다크모드 토글 추가해줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <label class="switch">
+          <input type="checkbox" id="demoSwitch">
+          <span class="slider-bg"></span>
+        </label>
+        <span class="switch-label" id="switchLabel">꺼짐</span>
+      </div>
+    </article>
+
+    <!-- Color picker -->
+    <article class="term">
+      <h3 class="term-title">Color picker <span class="alias">(컬러 피커)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>색을 고르는 도구. 누르면 색판이 떠서 원하는 색 찍을 수 있어.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>내 캐릭터 색 고르기, 테마 색 바꾸기. 마음한줄에서 '색 직접 추가'할 때 뜨는 게 이거야!</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"배경색은 컬러 피커로 고르게"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <input type="color" value="#C9B6F0">
+        <span class="demo-note" style="display:inline-block;margin-left:10px;margin-top:0">← 누르면 색판이 떠!</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 2. 클릭·선택 ══════════════ -->
+  <section class="category" id="c2">
+    <h2 class="category-head">👆 클릭·선택하는 것들</h2>
+    <p class="category-desc">눌렀을 때 뭔가 <b>일이 일어나게</b> 만드는 것들이야. 화면에서 제일 눈에 띄는 친구들!</p>
+
+    <!-- Button -->
+    <article class="term">
+      <h3 class="term-title">Button <span class="alias">(버튼)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>누르면 뭔가 실행되는 버튼. 중요도에 따라 <b>채운 버튼(주요)</b>·<b>테두리만 있는 버튼(보조)</b>으로 구분해.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>저장, 제출, 취소 등 행동이 필요할 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"주요 버튼은 라일락, 보조 버튼은 테두리만"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <button class="btn" onclick="showDemoToast('눌렀어!')">주요 버튼</button>
+        <button class="btn-ghost" style="margin-left:6px" onclick="showDemoToast('보조 버튼 눌렀어!')">보조 버튼</button>
+      </div>
+    </article>
+
+    <!-- Icon button -->
+    <article class="term">
+      <h3 class="term-title">Icon button <span class="alias">(아이콘 버튼)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>글자 없이 <b>아이콘만</b> 있는 동그란 버튼. 공간 좁을 때 좋아.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>좋아요(♥), 공유(↗), 설정(⚙️) 같은 작은 동작.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"상단 오른쪽에 설정 아이콘 버튼"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <button class="icon-btn" id="likeBtn" onclick="toggleLike()">♡</button>
+        <button class="icon-btn" onclick="showDemoToast('공유!')">↗</button>
+        <button class="icon-btn" onclick="showDemoToast('설정!')">⚙</button>
+      </div>
+    </article>
+
+    <!-- Link -->
+    <article class="term">
+      <h3 class="term-title">Link <span class="alias">(링크)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>누르면 다른 페이지로 이동하는 글씨. 밑줄이나 색으로 '<b>누를 수 있어요~</b>'를 알려줘.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>다른 페이지·사이트로 데려갈 때. 버튼이 아닌 <b>이동</b>이 핵심.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"아래에 '자세히 보기' 링크 하나 걸어줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        이 문장 안에 <a href="#c2" class="demo-link">링크</a>가 숨어있어!
+      </div>
+    </article>
+
+    <!-- Chip -->
+    <article class="term">
+      <h3 class="term-title">Chip / Pill / Tag <span class="alias">(칩, 필, 태그)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>동글납작한 작은 라벨. <b>고르기</b>·<b>분류 표시</b> 둘 다 가능해.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span><b>마음한줄 감정/색 고르는 건 전부 이거야!</b> 여러 개 동시 선택할 때 칩이 딱.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"키워드를 칩으로 여러 개 고르게 해줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <div id="chipGroup">
+          <button class="chip" data-v="고요">🕯️ 고요</button>
+          <button class="chip selected" data-v="설렘">✨ 설렘</button>
+          <button class="chip" data-v="호기심">🔍 호기심</button>
+          <button class="chip" data-v="편안함">🌿 편안함</button>
+        </div>
+        <div class="demo-note">선택된 칩 → 색이 차오름. 다시 누르면 해제!</div>
+      </div>
+    </article>
+
+    <!-- FAB -->
+    <article class="term">
+      <h3 class="term-title">FAB <span class="alias">(Floating Action Button · 떠있는 동그란 버튼)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>화면 오른쪽 아래에 <b>둥둥 떠있는 동그란 버튼</b>. 스크롤해도 따라다녀서 '가장 중요한 행동' 하나 놓을 때 써.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>'새로 쓰기(+)', '카메라' 등 앱의 대표 행동.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"아래 오른쪽에 '+' FAB 하나 넣자"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <div class="fab-demo">
+          <div class="mock-content">
+            (여긴 학생이 글을 읽는 영역이라고 쳐봐)<br>
+            스크롤해도 아래 오른쪽 버튼은<br>
+            항상 그 자리에 떠 있어 →
+          </div>
+          <button class="fab" onclick="showDemoToast('+ 새로 쓰기!')">+</button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 3. 정보 보여주기 ══════════════ -->
+  <section class="category" id="c3">
+    <h2 class="category-head">📢 알리고 보여주는 것들</h2>
+    <p class="category-desc">"이거 보세요!" 하고 알려주거나, 조용히 정보를 <b>덧붙여 주는</b> 친구들이야.</p>
+
+    <!-- Label -->
+    <article class="term">
+      <h3 class="term-title">Label <span class="alias">(라벨, 설명)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>입력칸 위에 붙는 <b>설명 글</b>이야. "여기 뭘 적어주세요~" 알려주는 역할.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>모든 입력칸 위! 라벨 없으면 뭘 적어야 할지 모르지.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"입력칸 위에 라벨 꼭 넣어줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <label class="demo-field-label">지금 떠오르는 감정은?</label>
+        <input type="text" placeholder="한 단어만 적어도 좋아">
+        <div class="demo-note">↑ 저 '지금 떠오르는 감정은?' 이 라벨이야</div>
+      </div>
+    </article>
+
+    <!-- Badge -->
+    <article class="term">
+      <h3 class="term-title">Badge <span class="alias">(뱃지)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>아이콘 오른쪽 위에 붙는 <b>작은 빨간 동그라미</b>나 숫자. "여기 뭐 있어요!" 주의 끌기용.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>안 읽은 알림 숫자, 새로운 메시지 개수.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"알림 아이콘에 안 읽은 개수 뱃지 달아줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <span class="badge-holder">
+          <button class="icon-btn">🔔</button>
+          <span class="badge">3</span>
+        </span>
+        <span class="badge-holder" style="margin-left:8px">
+          <button class="icon-btn">✉</button>
+          <span class="badge">12</span>
+        </span>
+      </div>
+    </article>
+
+    <!-- Tooltip -->
+    <article class="term">
+      <h3 class="term-title">Tooltip <span class="alias">(툴팁)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>마우스를 <b>올렸을 때만</b> 살짝 뜨는 작은 설명 풍선. 자세한 설명을 <b>필요할 때만</b> 보여주고 싶을 때.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>아이콘 버튼이 무슨 뜻인지 알려줄 때. 마음한줄 색 점에 마우스 올리면 시간이 뜨지? 그거야!</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"아이콘 위에 마우스 올리면 툴팁으로 이름이 떠"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐 (마우스 올려봐)</span>
+        <span class="tip-wrap">
+          <span class="tip-trigger">🌙 나한테 마우스 올려봐</span>
+          <span class="tip">짜잔, 내가 툴팁!</span>
+        </span>
+      </div>
+    </article>
+
+    <!-- Toast -->
+    <article class="term">
+      <h3 class="term-title">Toast / Snackbar <span class="alias">(토스트, 스낵바)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>화면 아래쪽에 잠깐 떴다가 스르륵 사라지는 짧은 알림. <b>방해 안 되게 살짝</b> 알려주고 싶을 때.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>"저장됐어요", "복사됐어요" 같은 <b>짧은 피드백</b>. 마음한줄에서 기록 저장하면 뜨는 거!</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"저장되면 '완료!'라고 토스트로 띄워줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <button class="btn" onclick="showDemoToast('🌙 한 조각이 저장되었어요')">저장하기 (→ 토스트 뜸)</button>
+      </div>
+    </article>
+
+    <!-- Card -->
+    <article class="term">
+      <h3 class="term-title">Card <span class="alias">(카드)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>정보 한 덩어리를 <b>네모난 상자</b>에 담은 거야. 여러 개 쭉 나열하기 좋아.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>상품 목록, 기사 목록, 기록 목록. 마음한줄 기록 하나하나가 카드야!</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"기록은 카드 형태로 쭉 나열해줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐 (호버)</span>
+        <div class="mini-card">
+          <h4>🌿 편안함</h4>
+          <p>창문 열었을 때 들어온 봄바람. 햇살이 책상 위에서 천천히 움직였어.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Alert -->
+    <article class="term">
+      <h3 class="term-title">Alert / Banner <span class="alias">(알림 박스)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>중요한 걸 <b>색 있는 박스</b>로 눈에 띄게 보여주는 거. 보통 노랑(주의)·파랑(정보)·빨강(경고)으로 구분해.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>"이거 꼭 읽어주세요!" 할 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"수업 공지는 알럿 박스로 맨 위에"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <div class="alert"><b>📌 주의</b> 이 기록은 이 기기에만 저장돼요.</div>
+        <div class="alert alert-info" style="margin-top:8px"><b>💡 팁</b> 한 시간에 한 번씩 기록할 수 있어요.</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 4. 담고 접는 것 ══════════════ -->
+  <section class="category" id="c4">
+    <h2 class="category-head">📦 담고 접는 것들</h2>
+    <p class="category-desc">내용을 <b>안에 숨겨놨다가</b>, 필요할 때 펼쳐서 보여주는 상자들이야. 화면을 깔끔하게 유지하는 마법!</p>
+
+    <!-- Accordion -->
+    <article class="term">
+      <h3 class="term-title">Accordion / Collapsible <span class="alias">(아코디언, 접이식)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>제목을 누르면 아래로 쫙 펼쳐지고, 다시 누르면 접히는 거. <b>손풍금(아코디언)</b>처럼!</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>FAQ, 긴 목록, 부가 설명. 방금 마음한줄 '지난 기록'을 이걸로 만들었지!</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"FAQ는 아코디언으로 접어두자"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐 (눌러서 펼쳐봐)</span>
+        <div class="acc-item">
+          <button class="acc-head"><span class="acc-arrow">▸</span> 수업은 몇 시부터예요?</button>
+          <div class="acc-body">오전 9시부터 시작해요. 미술실은 1층 동쪽 끝.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head"><span class="acc-arrow">▸</span> 준비물은 뭐 가져가요?</button>
+          <div class="acc-body">스케치북, 연필, 지우개면 충분해.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tab -->
+    <article class="term">
+      <h3 class="term-title">Tab <span class="alias">(탭)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>위에 이름들이 나란히 있고, 하나 누르면 <b>그 아래 내용이 바뀌는</b> 거야. 공책 인덱스 같은 거!</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>같은 공간에 <b>다른 주제 여러 개</b>를 보여주고 싶을 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"상단에 탭으로 '오늘 / 이번 주 / 이번 달' 나눠줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐 (탭 눌러봐)</span>
+        <div class="tab-wrap">
+          <div class="tab-list">
+            <button class="tab active" data-t="t1">오늘</button>
+            <button class="tab" data-t="t2">이번 주</button>
+            <button class="tab" data-t="t3">이번 달</button>
+          </div>
+          <div class="tab-panel active" id="t1">오늘 기록한 건 3개야.</div>
+          <div class="tab-panel" id="t2">이번 주엔 12개 썼어.</div>
+          <div class="tab-panel" id="t3">이번 달 총 47개!</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Modal -->
+    <article class="term">
+      <h3 class="term-title">Modal / Dialog <span class="alias">(모달, 대화상자)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>화면 중앙에 띄워서 <b>다른 건 못 누르게</b> 잠시 막는 창. 뒤는 어둡게 깔리고 "이거 먼저 답해줘!" 하는 거.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>"정말 지울까요?" 같은 중요한 확인. 잘못 닫으면 안 되는 창.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"삭제 확인은 모달로 띄워줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <button class="btn" onclick="openModal()">모달 열기</button>
+      </div>
+    </article>
+
+    <!-- Drawer -->
+    <article class="term">
+      <h3 class="term-title">Drawer <span class="alias">(드로어, 서랍)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span><b>옆에서 쭉 밀려 나오는 서랍</b>이야. 보통 햄버거 메뉴(≡) 누르면 왼쪽에서 쑥 나와.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>메뉴 모음, 설정 패널. 평소엔 숨어있다가 필요할 때만.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"메뉴는 왼쪽 드로어로 숨겨줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <div class="drawer-demo" id="drawerDemo">
+          <div class="mock">
+            여긴 본문 영역이야.<br>
+            오른쪽 버튼 누르면 옆에서 스르륵 →
+            <br><br>
+            <button class="btn" onclick="toggleDrawer()">서랍 열기</button>
+          </div>
+          <div class="drawer" id="demoDrawer">
+            <button class="drawer-close" onclick="toggleDrawer()">×</button>
+            <h4>📂 메뉴</h4>
+            <p>· 내 기록<br>· 설정<br>· 도움말<br>· 로그아웃</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Popover -->
+    <article class="term">
+      <h3 class="term-title">Popover <span class="alias">(팝오버)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>누른 자리 <b>바로 옆에</b> 작은 창이 뽁 튀어나오는 거. 툴팁보다 크고, 모달보다 가벼워. 딱 중간!</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>아이콘 눌렀을 때 '공유하기 옵션' 같은 작은 메뉴 띄울 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"공유 버튼 누르면 팝오버로 링크 복사 옵션"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <span class="pop-wrap">
+          <button class="btn" onclick="togglePopover(event)">ⓘ 자세히</button>
+          <span class="popover" id="demoPopover">
+            <h5>🎈 이건 팝오버야</h5>
+            <p>버튼 바로 옆에 떠서, 바깥 누르면 사라져.</p>
+          </span>
+        </span>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 5. 시간·과정 ══════════════ -->
+  <section class="category" id="c5">
+    <h2 class="category-head">⏳ 시간·과정을 보여주는 것</h2>
+    <p class="category-desc">기다리게 해야 할 때, <b>지루하지 않게</b> "진행 중이에요~" 알려주는 친구들이야.</p>
+
+    <!-- Progress -->
+    <article class="term">
+      <h3 class="term-title">Progress bar <span class="alias">(프로그레스 바, 진행률 막대)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>얼마나 진행됐는지 <b>막대로</b> 보여주는 거. "30%", "절반쯤" 같은 감을 줘.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>파일 업로드, 설문 진행도.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"업로드 상황을 프로그레스 바로 보여줘"</p>
+      <div class="demo">
+        <span class="demo-label">만져봐</span>
+        <button class="btn" onclick="runProgress()">진행 시작</button>
+        <div class="progress" style="margin-top:12px">
+          <div class="progress-bar" id="progBar"></div>
+        </div>
+        <div class="progress-label" id="progLabel">0%</div>
+      </div>
+    </article>
+
+    <!-- Spinner -->
+    <article class="term">
+      <h3 class="term-title">Spinner / Loader <span class="alias">(스피너, 로더)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>뱅글뱅글 돌아가는 동그라미. <b>얼마나 걸릴지 모를 때</b>의 '잠깐만요~' 신호.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>데이터 불러올 때, AI가 답 생각할 때.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"불러오는 동안 스피너 돌려줘"</p>
+      <div class="demo">
+        <span class="demo-label">보기</span>
+        <div class="spinner"></div>
+        <span style="margin-left:12px;font-size:13px;color:var(--sub)">← 나 계속 돌고 있어~</span>
+      </div>
+    </article>
+
+    <!-- Skeleton -->
+    <article class="term">
+      <h3 class="term-title">Skeleton <span class="alias">(스켈레톤, 뼈대)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>진짜 내용이 로딩되기 전에, <b>대략 이 자리에 글·그림이 올 거야</b> 하고 <b>회색 뼈대</b>만 깜빡깜빡 보여주는 거. 요즘 인스타·페북 많이 써.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>내용이 있을 <b>위치와 모양</b>을 먼저 보여주고 싶을 때. 로딩이 덜 답답해짐.</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"로딩은 스피너 말고 스켈레톤으로 가자"</p>
+      <div class="demo">
+        <span class="demo-label">보기</span>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+      </div>
+    </article>
+
+    <!-- Timeline -->
+    <article class="term">
+      <h3 class="term-title">Timeline <span class="alias">(타임라인)</span></h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>시간 순서대로 뭔가를 <b>가로줄이나 점들</b>로 나열한 거. 하루의 흐름, 역사 순서 등.</p>
+      <p class="term-row"><span class="lbl">📍 언제 써?</span>하루 기록, 프로젝트 일정. 마음한줄 <b>24시간 바</b>가 이거야!</p>
+      <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"하루는 24시간 타임라인으로 보여주자"</p>
+      <div class="demo">
+        <span class="demo-label">보기</span>
+        <div class="timeline" id="demoTimeline"></div>
+        <div class="demo-note">칠해진 칸 = 그 시간에 기록이 있었다는 뜻!</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 6. 레이아웃 ══════════════ -->
+  <section class="category" id="c6">
+    <h2 class="category-head">🏛️ 레이아웃 뼈대</h2>
+    <p class="category-desc">페이지의 <b>뼈대</b>야. 어디가 뭔 자리인지 정해주는 틀. 이 이름들만 알아도 설명이 쉬워져!</p>
+
+    <article class="term">
+      <h3 class="term-title">레이아웃 한눈에 보기</h3>
+      <p class="term-row"><span class="lbl">🫶 이게 뭐야?</span>한 페이지는 보통 이런 식으로 <b>구역</b>이 나뉘어 있어:</p>
+      <div class="demo">
+        <span class="demo-label">페이지 구조</span>
+        <div class="layout-demo">
+          <div class="layout-part lp-header">Header (상단바)</div>
+          <div class="layout-part lp-sidebar">Sidebar<br>(옆 메뉴)</div>
+          <div class="layout-part lp-main">Main / Section<br>(본문 · 실제 내용 자리)</div>
+          <div class="layout-part lp-footer">Footer (하단바)</div>
+        </div>
+        <div class="demo-note" style="margin-top:14px">
+          · <b>Header / Navbar</b>: 맨 위 바. 로고·메뉴.<br>
+          · <b>Sidebar</b>: 옆쪽 메뉴 (모바일에선 드로어로 숨기기도!).<br>
+          · <b>Main / Section</b>: 본문. 한 덩어리 영역을 'Section'이라고도 해.<br>
+          · <b>Footer</b>: 맨 아래. 연락처·저작권·링크 모음.
+        </div>
+      </div>
+      <p class="term-row quote" style="margin-top:14px"><span class="lbl">💬 말할 땐</span>"헤더에 로고, 푸터에 연락처, 사이드바 메뉴는 드로어로"</p>
+    </article>
+  </section>
+
+  <!-- ══════════════ PART 2 구분선 ══════════════ -->
+  <div class="big-divider">
+    <span>🗣️ 여기부턴 Claude한테 말 잘 거는 법!</span>
+  </div>
+
+  <!-- ══════════════ 7. 요청 잘 전달하기 ══════════════ -->
+  <section class="category" id="c7">
+    <h2 class="category-head">🗣️ 요청 잘 전달하기</h2>
+    <p class="category-desc">나한테 부탁할 때, 이렇게 말하면 훨씬 빨리 찰떡같이 알아들어!</p>
+
+    <article class="term">
+      <h3 class="term-title">어디를 가리키는지 콕 집기</h3>
+      <p class="term-row"><span class="lbl">🫶 왜 중요?</span>난 네 여러 파일을 보고 있고, 한 파일에도 버튼이 여러 개야. 어디인지 알려주면 바로 찾아가!</p>
+      <div class="demo">
+        <span class="demo-label">비교해봐</span>
+        <div class="example-pair">
+          <div class="example-box example-bad">
+            <span class="mark">❌ 이건 좀...</span>
+            "그 버튼 색 좀 바꿔줘"
+          </div>
+          <div class="example-box example-good">
+            <span class="mark">✅ 이렇게!</span>
+            "<b>마음한줄</b>에서 <b>'남기기' 버튼</b> 색을 peach로 바꿔줘"
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="term">
+      <h3 class="term-title">"~처럼", "~같은 느낌"으로 참고 대상 주기</h3>
+      <p class="term-row"><span class="lbl">🫶 왜 중요?</span>'예쁘게'는 사람마다 다르거든. 구체적 참고 대상이 있으면 방향이 딱 잡혀.</p>
+      <div class="demo">
+        <span class="demo-label">예시</span>
+        <div class="example-pair">
+          <div class="example-box example-bad">
+            <span class="mark">❌ 막연</span>
+            "좀 예쁘게 만들어줘"
+          </div>
+          <div class="example-box example-good">
+            <span class="mark">✅ 구체적</span>
+            "프롬프트 아틀리에 <b>시작 화면처럼</b> 파스텔 그라데이션으로"
+          </div>
+        </div>
+        <div class="demo-note">✿ 다른 앱·사이트 스크린샷을 참고로 주는 것도 좋아!</div>
+      </div>
+    </article>
+
+    <article class="term">
+      <h3 class="term-title">이미지·스크린샷 첨부는 최강 무기 ✨</h3>
+      <p class="term-row"><span class="lbl">🫶 왜 중요?</span>말로 설명하기 어려운 건 그림 한 장이 훨씬 빠름!</p>
+      <p class="term-row"><span class="lbl">📍 어떻게?</span>스크린샷 파일을 <b>채팅창에 드래그해서 놓으면 끝</b>. 폰에서는 첨부 아이콘으로.</p>
+      <div class="demo">
+        <span class="demo-label">특히 좋은 상황</span>
+        <ul class="checklist" style="margin-top:0">
+          <li>"여기 이 부분을 이렇게 바꾸고 싶어" + 화면 사진</li>
+          <li>다른 앱·사이트 디자인 참고용</li>
+          <li>에러 메시지가 떠있는 화면</li>
+          <li>학생 결과물 사진 (수업 도구 만들 때 맥락 전달)</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="term">
+      <h3 class="term-title">Before / After 분리해서 말하기</h3>
+      <p class="term-row"><span class="lbl">🫶 왜 중요?</span>"지금 이런데 → 이렇게 바꿔줘" 형식이면 내가 바로 이해돼.</p>
+      <div class="demo">
+        <span class="demo-label">이런 식</span>
+        <div class="quote-bubble">
+          <b>지금:</b> 감정 카테고리가 "~~결"로 4개<br>
+          <b>원하는 것:</b> 날씨 메타포로 바꾸기 (맑음/흐림/소용돌이/안개)
+        </div>
+      </div>
+    </article>
+
+    <article class="term">
+      <h3 class="term-title">"건드리지 마" 구역도 알려줘</h3>
+      <p class="term-row"><span class="lbl">🫶 왜 중요?</span>내가 괜히 이것저것 손대서 다른 게 틀어지는 걸 막을 수 있어.</p>
+      <div class="demo">
+        <span class="demo-label">이렇게</span>
+        <div class="example-box example-good">
+          <span class="mark">✅ 좋은 예</span>
+          "<b>다른 건 그대로 두고</b>, 글씨 크기만 키워줘"
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 8. Claude Code 편한 기능 ══════════════ -->
+  <section class="category" id="c8">
+    <h2 class="category-head">⚡ Claude Code 편한 기능</h2>
+    <p class="category-desc">이거 알고 쓰면 작업이 훨씬 부드러워져. 전부 외울 필요 없고, "이런 게 있구나" 정도만!</p>
+
+    <article class="term">
+      <h3 class="term-title">기억해두면 좋은 기능·단축키</h3>
+      <div class="demo">
+        <span class="demo-label">쇼트컷 & 팁</span>
+        <ul class="checklist" style="margin-top:0">
+          <li><code>!명령어</code> — 네 컴퓨터에 직접 뭔가 실행 (예: <code>!ls</code>는 폴더 파일 목록). 내가 못 하는 건 네가 직접!</li>
+          <li><b>이미지 드래그 첨부</b> — 채팅창에 끌어 놓으면 됨. 제일 강력한 기능!</li>
+          <li><b>파일 경로 쓰기</b> — <code>C:\...\index.html</code> 이렇게 적으면 내가 바로 찾아감</li>
+          <li><kbd>Shift</kbd> + <kbd>Enter</kbd> — 메시지 안 보내고 줄만 바꾸기</li>
+          <li><kbd>Esc</kbd> — 내가 뭔가 잘못하고 있을 때 멈추고 싶으면</li>
+          <li><code>/clear</code> — 대화가 너무 길어서 답답할 때 새로 시작</li>
+          <li><code>/help</code> — 까먹었을 때 도움말</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 9. 디자인 용어 ══════════════ -->
+  <section class="category" id="c9">
+    <h2 class="category-head">🎨 디자인 얘기할 때 쓰는 말</h2>
+    <p class="category-desc">미술 감각이 이미 있으니까 금방 익숙해질 거야. 몇 개만 알면 대화가 훨씬 부드러워져!</p>
+
+    <article class="term">
+      <h3 class="term-title">자주 쓰는 디자인 용어</h3>
+      <div class="demo">
+        <span class="demo-label">참고 사전</span>
+        <ul class="checklist" style="margin-top:0">
+          <li><b>Primary / Accent</b> — 메인 강조색 / 포인트색 <br><i style="color:var(--sub);font-size:12.5px">→ "primary는 라일락, accent는 peach로"</i></li>
+          <li><b>Hover</b> — 마우스를 올렸을 때 상태 <br><i style="color:var(--sub);font-size:12.5px">→ "호버 시 살짝 떠오르게"</i></li>
+          <li><b>Focus</b> — 입력칸에 들어갔을 때 상태 <br><i style="color:var(--sub);font-size:12.5px">→ "포커스 시 테두리 라일락"</i></li>
+          <li><b>Padding / Margin</b> — 안쪽 여백 / 바깥쪽 여백 <br><i style="color:var(--sub);font-size:12.5px">→ "카드 패딩 좀 늘려줘"</i></li>
+          <li><b>Radius</b> — 모서리 둥글기 <br><i style="color:var(--sub);font-size:12.5px">→ "라디우스 더 부드럽게"</i></li>
+          <li><b>Transition</b> — 부드럽게 변하는 애니메이션 <br><i style="color:var(--sub);font-size:12.5px">→ "호버 트랜지션 넣어줘"</i></li>
+          <li><b>Shadow / Elevation</b> — 그림자 · 떠있는 느낌 <br><i style="color:var(--sub);font-size:12.5px">→ "카드에 살짝 쉐도우"</i></li>
+          <li><b>Responsive</b> — 폰·태블릿·PC 다 맞춤 <br><i style="color:var(--sub);font-size:12.5px">→ "모바일에서도 잘 보이게"</i></li>
+          <li><b>Breakpoint</b> — 화면 크기 경계 <br><i style="color:var(--sub);font-size:12.5px">→ "560px 이하에선 세로 정렬"</i></li>
+          <li><b>Grid / Flex</b> — 격자 배치 / 줄 배치 <br><i style="color:var(--sub);font-size:12.5px">→ "2열 그리드로"</i></li>
+          <li><b>Dark mode</b> — 다크 모드 <br><i style="color:var(--sub);font-size:12.5px">→ "다크모드 토글 추가"</i></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 10. 문제 생겼을 때 ══════════════ -->
+  <section class="category" id="c10">
+    <h2 class="category-head">🩹 문제 생겼을 때</h2>
+    <p class="category-desc">"뭔가 이상해!" 할 때, 이 세 줄만 있으면 거의 다 해결돼.</p>
+
+    <article class="term">
+      <h3 class="term-title">3줄 템플릿</h3>
+      <p class="term-row"><span class="lbl">🫶 왜?</span>상황을 정확히 알면 내가 추측 안 하고 바로 해결 가능!</p>
+      <div class="demo">
+        <span class="demo-label">이렇게 말해봐</span>
+        <div class="template-box">
+          <span class="num">1</span><span class="key">어디서?</span>"마음한줄 기록 저장할 때"<br>
+          <span class="num">2</span><span class="key">뭘 했어?</span>"감정 고르고 남기기 눌렀는데"<br>
+          <span class="num">3</span><span class="key">어떻게 됐어?</span>"버튼이 회색으로 비활성돼있어"
+        </div>
+        <div class="demo-note" style="margin-top:12px">+ 스크린샷 한 장이면 99% 해결!</div>
+      </div>
+    </article>
+
+    <article class="term">
+      <h3 class="term-title">에러 메시지는 그대로 복붙</h3>
+      <p class="term-row"><span class="lbl">🫶 왜?</span>"에러 나" 만으론 추측밖엔 못 해. 에러 메시지가 수사관한테 지문 같은 거야.</p>
+      <div class="demo">
+        <span class="demo-label">예시</span>
+        <div class="example-pair">
+          <div class="example-box example-bad">
+            <span class="mark">❌ 막연</span>
+            "에러 뜨는데 뭐지?"
+          </div>
+          <div class="example-box example-good">
+            <span class="mark">✅ 좋음</span>
+            "이런 에러가 떠: <code>Cannot read property 'length' of undefined</code>"
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 11. 큰 작업 시킬 때 ══════════════ -->
+  <section class="category" id="c11">
+    <h2 class="category-head">🛠️ 큰 작업 시킬 때</h2>
+    <p class="category-desc">새 도구를 통째로 만들거나 크게 바꿀 때 쓰면 좋은 흐름이야.</p>
+
+    <article class="term">
+      <h3 class="term-title">"먼저 계획만 말해줘"</h3>
+      <p class="term-row"><span class="lbl">🫶 왜?</span>코드부터 뚝딱 만들면 방향이 틀렸을 때 되돌리기 힘들어. 설계부터 보면 부담 없이 고칠 수 있어.</p>
+      <div class="demo">
+        <span class="demo-label">이렇게</span>
+        <div class="quote-bubble">"코드 만들기 전에, 어떻게 만들 건지 <b>계획만 먼저</b> 말해줘"</div>
+      </div>
+    </article>
+
+    <article class="term">
+      <h3 class="term-title">"작게 쪼개서"</h3>
+      <p class="term-row"><span class="lbl">🫶 왜?</span>큰 덩어리 한 번보다 단계별로 가면 중간에 방향 바꾸기 쉬워.</p>
+      <div class="demo">
+        <span class="demo-label">이렇게</span>
+        <div class="quote-bubble">
+          "1단계: 화면 뼈대만 먼저<br>
+          2단계: 감정 고르는 부분<br>
+          3단계: 저장 기능 붙이기"
+        </div>
+      </div>
+    </article>
+
+    <article class="term">
+      <h3 class="term-title">"미리보기 보여줘"</h3>
+      <p class="term-row"><span class="lbl">🫶 왜?</span>화면 먼저 확인하고 "좋아, 그대로 해" 하면 훨씬 안전!</p>
+      <div class="demo">
+        <span class="demo-label">이렇게</span>
+        <div class="quote-bubble">"먼저 화면 어떻게 나오는지 보여주고, 괜찮으면 그대로 저장해줘"</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ══════════════ 12. 기억하면 좋은 것 ══════════════ -->
+  <section class="category" id="c12">
+    <h2 class="category-head">✨ 기억하면 좋은 것</h2>
+    <p class="category-desc">마지막으로, 편안하게 쓰기 위한 몇 가지!</p>
+
+    <article class="term">
+      <h3 class="term-title">언제든 이렇게 말해도 돼</h3>
+      <div class="demo">
+        <span class="demo-label">안심해도 됨</span>
+        <ul class="checklist" style="margin-top:0">
+          <li>"<b>어떻게 할지 모르겠어</b>" — 같이 고민하면 돼!</li>
+          <li>"<b>이게 가능해?</b>" — 안 되면 솔직히 말해줄게</li>
+          <li>"<b>잠깐, 다른 방식이 좋을 것 같아</b>" — 중간에 끼어들어도 OK</li>
+          <li>"<b>이거 왜 이렇게 했어?</b>" — 설명해줄게, 언제든</li>
+          <li>"<b>무슨 소린지 모르겠어</b>" — 더 쉽게 다시 말할게</li>
+        </ul>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- 마무리 -->
+  <div class="outro">
+    <h3>✿ 수고했어!</h3>
+    <p>
+      다 기억 안 나도 괜찮아. 필요할 때 이 페이지 다시 열어봐.<br>
+      앞으로 "이 부분을 <b>아코디언으로</b> 해줘~"처럼 말하면 내가 바로 알아들을게 💛
+    </p>
+  </div>
+
+</div>
+
+<!-- Modal (페이지 바깥에 하나만) -->
+<div class="modal-backdrop" id="demoModalBackdrop" onclick="closeModalOnBackdrop(event)">
+  <div class="modal">
+    <h3>🌙 잠깐만요!</h3>
+    <p>이 기록을 정말 지울까요?<br>되돌릴 수 없어요.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeModal()">취소</button>
+      <button class="btn" onclick="closeModal(); showDemoToast('지웠어!')">지우기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-demo" id="demoToast"></div>
+
+<script>
+/* ───── Slider ───── */
+const slider = document.getElementById('demoSlider');
+const sliderVal = document.getElementById('sliderVal');
+slider.addEventListener('input', e => sliderVal.textContent = e.target.value);
+
+/* ───── Switch ───── */
+const sw = document.getElementById('demoSwitch');
+const swLabel = document.getElementById('switchLabel');
+sw.addEventListener('change', e => swLabel.textContent = e.target.checked ? '켜짐 ✨' : '꺼짐');
+
+/* ───── Chip ───── */
+document.querySelectorAll('#chipGroup .chip').forEach(c => {
+  c.addEventListener('click', () => c.classList.toggle('selected'));
+});
+
+/* ───── Icon button (heart) ───── */
+function toggleLike(){
+  const btn = document.getElementById('likeBtn');
+  btn.classList.toggle('liked');
+  btn.textContent = btn.classList.contains('liked') ? '♥' : '♡';
+}
+
+/* ───── Toast ───── */
+function showDemoToast(msg){
+  const el = document.getElementById('demoToast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showDemoToast._t);
+  showDemoToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ───── Accordion ───── */
+document.querySelectorAll('.acc-head').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+});
+
+/* ───── Tab ───── */
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.t).classList.add('active');
+  });
+});
+
+/* ───── Modal ───── */
+function openModal(){ document.getElementById('demoModalBackdrop').classList.add('show'); }
+function closeModal(){ document.getElementById('demoModalBackdrop').classList.remove('show'); }
+function closeModalOnBackdrop(e){
+  if(e.target.id === 'demoModalBackdrop') closeModal();
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+/* ───── Drawer ───── */
+function toggleDrawer(){ document.getElementById('demoDrawer').classList.toggle('open'); }
+
+/* ───── Popover ───── */
+function togglePopover(e){
+  e.stopPropagation();
+  document.getElementById('demoPopover').classList.toggle('show');
+}
+document.addEventListener('click', () => {
+  document.getElementById('demoPopover').classList.remove('show');
+});
+
+/* ───── Progress ───── */
+function runProgress(){
+  const bar = document.getElementById('progBar');
+  const label = document.getElementById('progLabel');
+  let p = 0;
+  bar.style.width = '0%';
+  label.textContent = '0%';
+  const id = setInterval(() => {
+    p += Math.random() * 14 + 3;
+    if(p >= 100){ p = 100; clearInterval(id); label.textContent = '완료! ✨'; }
+    else label.textContent = Math.floor(p) + '%';
+    bar.style.width = p + '%';
+  }, 180);
+}
+
+/* ───── Timeline (마음한줄 24시간 바 축소판) ───── */
+(function renderTimeline(){
+  const colors = ['#C9B6F0','#F5C6B0','#B8D4B8','#E8C46E','#6BB5B0'];
+  const filled = new Set([7, 9, 13, 14, 17, 20]); // 임의의 기록 시간들
+  const tl = document.getElementById('demoTimeline');
+  let html = '';
+  for(let h = 0; h < 24; h++){
+    if(filled.has(h)){
+      const c = colors[h % colors.length];
+      html += `<div class="cell on" style="background:${c};color:${c}" title="${h}시"></div>`;
+    } else {
+      html += `<div class="cell" title="${h}시"></div>`;
+    }
+  }
+  tl.innerHTML = html;
+})();
+</script>
+
+</body>
+</html>
