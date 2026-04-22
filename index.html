@@ -1036,13 +1036,13 @@ code{
       <p class="term-row quote"><span class="lbl">💬 말할 땐</span>"공유 버튼 누르면 팝오버로 링크 복사 옵션"</p>
       <div class="demo">
         <span class="demo-label">만져봐</span>
-        <span class="pop-wrap">
-          <button class="btn" onclick="togglePopover(event)">ⓘ 자세히</button>
-          <span class="popover" id="demoPopover">
+        <div class="pop-wrap">
+          <button class="btn" type="button" onclick="showPopoverDemo(event)">ⓘ 자세히</button>
+          <div class="popover" id="demoPopover">
             <h5>🎈 이건 팝오버야</h5>
             <p>버튼 바로 옆에 떠서, 바깥 누르면 사라져.</p>
-          </span>
-        </span>
+          </div>
+        </div>
       </div>
     </article>
   </section>
@@ -1452,10 +1452,11 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal();
 function toggleDrawer(){ document.getElementById('demoDrawer').classList.toggle('open'); }
 
 /* ───── Popover ───── */
-function togglePopover(e){
+function showPopoverDemo(e){
   e.stopPropagation();
   document.getElementById('demoPopover').classList.toggle('show');
 }
+document.getElementById('demoPopover').addEventListener('click', e => e.stopPropagation());
 document.addEventListener('click', () => {
   document.getElementById('demoPopover').classList.remove('show');
 });
